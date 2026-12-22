@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل بلوكسيا — Bloxia Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090c12;
+      --elev: #111724;
+      --card: rgba(19, 26, 40, 0.92);
+      --gold: #e5be54;
+      --gold-soft: rgba(229, 190, 84, 0.14);
+      --border: rgba(229, 190, 84, 0.25);
+      --text: #f4f6fa;
+      --muted: #9aa5b8;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(229,190,84,0.14), transparent 36%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero, .card, .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .badge { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .badge.ok { color: #86efac; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.12); }
+    h1 { margin: 6px 0 2px; font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .muted { color: var(--muted); margin: 0; font-size: 0.92rem; }
+    input, select, textarea, button { font-family: inherit; color: var(--text); }
+    .field { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #0b0f18; }
+    .btn { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: var(--elev); font-weight: 700; cursor: pointer; }
+    .btn-gold { background: linear-gradient(135deg, #f0cf6b, #c59624); color: #111318; border: none; }
+    .btn-danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .tab { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer; }
+    .tab.active { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .chat-layout { display: grid; grid-template-columns: 290px 1fr; gap: 14px; }
+    @media (max-width: 820px) { .chat-layout { grid-template-columns: 1fr; } }
+    .room-item {
+      width: 100%; text-align: right; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+      margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .room-item.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .messages {
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; border-radius: 14px; background: rgba(9,12,18,0.72); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .msg { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); }
+    .msg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--gold); margin-bottom: 4px; }
+    ul { margin: 0; padding-right: 18px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--gold); }
+    .table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1); background: var(--card); margin-top: 14px; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-card { width: 100%; max-width: 400px; display: grid; gap: 10px; }
+    .highlight-box { border-right: 4px solid var(--gold); padding-right: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="row">
+        <div>
+          <span class="badge">👑 دولة بلوكسيا — الدليل الرسمي</span>
+          <h1>دليل بلوكسيا (Bloxia Guide)</h1>
+          <p class="muted">القيادة، الشيفين والخدمات، القوانين، الرواتب، السوق، ومجموعات الشات الأونلاين</p>
+        </div>
+        <div class="row">
+          <span id="modeBadge" class="badge">وضع محلي</span>
+          <button id="openAdminBtn" class="btn btn-gold">🔐 سر الأدمن</button>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <input id="searchInput" class="field" type="search" placeholder="ابحث في المناصب، الشيفين، القوانين، الأسعار، أو الرواتب..." />
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="chat">💬 المجموعات والرسائل</button>
+      <button class="tab" data-tab="leadership">⭐ القيادة والشيفين</button>
+      <button class="tab" data-tab="gov">🏛️ الحكومة والرواتب</button>
+      <button class="tab" data-tab="laws">⚖️ القوانين والسوق</button>
+      <button class="tab" data-tab="admin" id="adminTab" style="display:none;">⚙️ مراقبة وإدارة الأدمن</button>
+    </nav>
+
+    <section class="panel active" id="panel-chat">
+      <div class="chat-layout">
+        <aside class="card">
+          <h3>المجموعات</h3>
+          <div id="roomsList"></div>
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;" />
+          <input id="newRoomName" class="field" placeholder="اسم مجموعة جديدة..." style="margin-bottom:8px;" />
+          <input id="newRoomOwner" class="field" placeholder="اسم المشرف المقترح" style="margin-bottom:8px;" />
+          <button id="createRoomBtn" class="btn btn-gold" style="width:100%;">+ إنشاء مجموعة</button>
+        </aside>
+
+        <main class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="row">
+            <div>
+              <h3 id="activeRoomTitle">اختر مجموعة</h3>
+              <p class="muted" id="activeRoomMeta"></p>
+            </div>
+            <input id="senderName" class="field" style="max-width:220px;" placeholder="اسمك (مثال: عمر)" />
+          </div>
+          <div class="messages" id="messagesBox"></div>
+          <form id="msgForm" class="row" style="gap:8px;">
+            <input id="msgInput" class="field" style="flex:1;" placeholder="اكتب رسالتك للمجموعة..." required />
+            <button class="btn btn-gold" type="submit">إرسال</button>
+          </form>
+        </main>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-leadership">
+      <div class="card highlight-box" style="margin-bottom:14px;">
+        <h3>نشرة القيادة والخدمات اليومية</h3>
+        <p class="muted">متابعة مباشرة لمناصب الرئاسة، نائب الرئيس، القضاء، وقطاع الشيفين والتغذية داخل بلوكسيا.</p>
+      </div>
+      <div class="grid" id="leadershipGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-gov">
+      <div class="grid" id="govGrid"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم / المنصب</th><th>الراتب</th><th>ملاحظات</th></tr></thead>
+          <tbody id="salariesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-laws">
+      <div class="grid" id="lawsMarketGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-admin">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row">
+          <div>
+            <h3>لوحة مراقبة الأدمن (عمر)</h3>
+            <p class="muted">متابعة المجموعات والرسائل، إضافة بطاقة قيادة/شيف، أو ربط قاعدة البيانات.</p>
+          </div>
+          <button id="logoutAdminBtn" class="btn btn-danger btn-sm">خروج</button>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <input id="firebaseUrlInput" class="field" style="flex:1;" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          <button id="saveFirebaseBtn" class="btn btn-gold">حفظ وتفعيل الأونلاين</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3>إضافة بطاقة جديدة في «القيادة والشيفين»</h3>
+        <div class="grid" style="margin-top:8px;">
+          <input id="leadTitle" class="field" placeholder="العنوان (مثال: الشيف الأول — مطعم المدينة)" />
+          <input id="leadTag" class="field" placeholder="التصنيف (مثال: الشيفين)" />
+          <input id="leadPoint" class="field" placeholder="المهام أو الملاحظات" />
+        </div>
+        <button id="addLeadBtn" class="btn btn-gold" style="margin-top:10px;">+ إضافة البطاقة</button>
+      </div>
+
+      <div class="grid" id="adminRoomsOverview"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-card">
+      <div class="row">
+        <h3>دخول سر الأدمن</h3>
+        <button id="closeModalBtn" class="btn btn-sm">✕</button>
+      </div>
+      <input id="adminPassInput" type="password" class="field" placeholder="أدخل الرمز السري" />
+      <button id="verifyAdminBtn" class="btn btn-gold">دخول</button>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS_HASH = "82249c24596f7ac3009a5dd88b19c576787e85261e34106aa0d9847f6e62f98d";
+    const LOCAL_KEY = "bloxia_v3_state";
+    const FB_KEY = "bloxia_v3_fb_url";
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const DEFAULT_LEADERSHIP = [
+      { title: "عمر — رئيس الدولة والقائد العام", tag: "الرئاسة", points: ["صاحب القرار الأعلى وصلاحية العفو في الحالات المحددة."] },
+      { title: "أحمد — نائب الرئيس ورئيس المهندسين", tag: "نائب الرئيس", points: ["إشراف مباشر على التغذية، الخرفان، محل اللحمة، والبناء."] },
+      { title: "حمودي — القاضي ومدير الدفاع", tag: "القضاء والدفاع", points: ["الأمن، المحاضر، السجن، وتحديد العقوبات."] },
+      { title: "قسم الشيفين والمطاعم", tag: "الشيفين", points: ["تجهيز وجبات السيرفر، إدارة مخزون اللحوم، وتنسيق الحفلات الرسمية."] },
+      { title: "آدم — معزول من منصب التعليم", tag: "ملف سابق", points: ["قيد المتابعة للمحاكمة عند دخول السيرفر."] }
+    ];
+
+    const GOV_ITEMS = DEFAULT_LEADERSHIP.slice(0, 4);
+
+    const SALARIES = [
+      { role: "حمودي", pay: "7 ستاك دايموند + 7 ستاك نيزرايت + 3 ستاك جولد", note: "حضور يوم 64 أو تأجيل ليوم 84" },
+      { role: "أحمد", pay: "8 ستاك نيزرايت + 5 ستاك دايموند + 5 ستاك جولد", note: "البناء الحكومي العام تطوعي" },
+      { role: "الشيفين والمواطنون", pay: "حسب الكفاءة والعقد", note: "إرسال العقد للرئيس عمر على الخاص" }
+    ];
+
+    const LAWS_MARKET = [
+      { title: "مادة 101 و202 — الرئاسة والأسلحة", tag: "قانون", points: ["الاعتداء على الرئيس: حبس يومين إلا بعفوه.", "سلاح بدون ترخيص: حبس 20 سنة وضياع الرتبة."] },
+      { title: "مادة 303 إلى 601 — المخالفات والبطاقة", tag: "قانون", points: ["كرييتف وسرقة ونصب: غرامات وتعويض وحبس.", "القتل والعصابات: إعدام شنقاً وطرد؛ البطاقة والبناء بترخيص."] },
+      { title: "أسعار المعادن والضرائب", tag: "السوق", points: ["نيزرايت 10,000 | دايموند 5,000 | جولد 3,000 | أيرون 1,000 | فحم 500.", "ضريبة شهرية: 2 ستاك دايموند (ماء، كهرباء، غاز)."] }
+    ];
+
+    let state = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || {
+          rooms: [
+            { id: "general", name: "ساحة المدينة العامة", owner: "عمر" },
+            { id: "gov", name: "غرفة القيادة والقرارات", owner: "عمر" },
+            { id: "chefs", name: "مطبخ الشيفين والتغذية", owner: "أحمد" }
+          ],
+          messages: {
+            general: [{ id: "m1", sender: "عمر", text: "أهلاً بكم في دليل بلوكسيا.", time: new Date().toLocaleTimeString("ar-EG") }],
+            gov: [],
+            chefs: []
+          },
+          leadership: DEFAULT_LEADERSHIP
+        };
+      } catch { return { rooms: [], messages: {}, leadership: DEFAULT_LEADERSHIP }; }
+    })();
+
+    let activeRoomId = state.rooms[0]?.id || null;
+    let isAdmin = false;
+    let fbUrl = (localStorage.getItem(FB_KEY) || "").replace(/\/+$/, "");
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const saveLocal = () => localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+
+    async function syncCloud() {
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/bloxia_chat.json`);
+        if (res.ok) {
+          const cloud = await res.json();
+          if (cloud && Array.isArray(cloud.rooms)) {
+            state = {
+              rooms: cloud.rooms,
+              messages: cloud.messages || {},
+              leadership: Array.isArray(cloud.leadership) && cloud.leadership.length ? cloud.leadership : DEFAULT_LEADERSHIP
+            };
+            if (!activeRoomId && state.rooms[0]) activeRoomId = state.rooms[0].id;
+            renderAll();
+          }
+        }
+      } catch {}
+    }
+
+    async function persist() {
+      saveLocal();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/bloxia_chat.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state)
+          });
+        } catch {}
+      }
+      renderAll();
+    }
+
+    function renderInfo() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filter = arr => arr.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+
+      const leadList = state.leadership || DEFAULT_LEADERSHIP;
+      document.getElementById("leadershipGrid").innerHTML = filter(leadList).map(x => `
+        <div class="card"><div class="row"><h3>${esc(x.title)}</h3><span class="badge">${esc(x.tag)}</span></div><ul>${(x.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      `).join("");
+
+      document.getElementById("govGrid").innerHTML = filter(GOV_ITEMS).map(x => `
+        <div class="card"><div class="row"><h3>${esc(x.title)}</h3><span class="badge">${esc(x.tag)}</span></div><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      `).join("");
+
+      document.getElementById("salariesBody").innerHTML = filter(SALARIES).map(r =>
+        `<tr><td><strong>${esc(r.role)}</strong></td><td>${esc(r.pay)}</td><td>${esc(r.note)}</td></tr>`
+      ).join("");
+
+      document.getElementById("lawsMarketGrid").innerHTML = filter(LAWS_MARKET).map(x => `
+        <div class="card"><div class="row"><h3>${esc(x.title)}</h3><span class="badge">${esc(x.tag)}</span></div><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      `).join("");
+    }
+
+    function renderChat() {
+      document.getElementById("roomsList").innerHTML = state.rooms.map(r => `
+        <button class="room-item ${r.id === activeRoomId ? "active" : ""}" onclick="selectRoom('${r.id}')">
+          <span><strong>${esc(r.name)}</strong><br><small class="muted">مشرف: ${esc(r.owner || "عضو")}</small></span>
+          <span>${(state.messages[r.id] || []).length}</span>
+        </button>
+      `).join("") || `<p class="muted">لا توجد مجموعات.</p>`;
+
+      const room = state.rooms.find(r => r.id === activeRoomId);
+      document.getElementById("activeRoomTitle").textContent = room ? room.name : "اختر مجموعة";
+      document.getElementById("activeRoomMeta").textContent = room ? `المشرف: ${room.owner || "عضو"} • إشراف عام: عمر` : "";
+
+      const list = (activeRoomId && state.messages[activeRoomId]) || [];
+      const box = document.getElementById("messagesBox");
+      box.innerHTML = list.map(m => `
+        <div class="msg">
+          <div class="msg-head">
+            <span><strong>${esc(m.sender)}</strong> • ${esc(m.time)}</span>
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="deleteMsg('${activeRoomId}','${m.id}')">حذف</button>` : ""}
+          </div>
+          <div>${esc(m.text)}</div>
+        </div>
+      `).join("") || `<p class="muted">لا توجد رسائل بعد.</p>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAdmin() {
+      document.getElementById("adminTab").style.display = isAdmin ? "inline-block" : "none";
+      const badge = document.getElementById("modeBadge");
+      badge.textContent = fbUrl ? "أونلاين متصل" : "وضع محلي";
+      badge.className = fbUrl ? "badge ok" : "badge";
+      if (!isAdmin) return;
+
+      document.getElementById("firebaseUrlInput").value = fbUrl;
+      document.getElementById("adminRoomsOverview").innerHTML = state.rooms.map(r => {
+        const msgs = state.messages[r.id] || [];
+        return `
+          <div class="card">
+            <div class="row">
+              <div><h3>${esc(r.name)}</h3><p class="muted">المشرف: ${esc(r.owner)} | الرسائل: ${msgs.length}</p></div>
+              <button class="btn btn-danger btn-sm" onclick="deleteRoom('${r.id}')">حذف المجموعة</button>
+            </div>
+            <ul style="margin-top:8px;">${msgs.slice(-4).map(m => `<li><strong>${esc(m.sender)}:</strong> ${esc(m.text)}</li>`).join("") || "<li class='muted'>لا رسائل</li>"}</ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() { renderInfo(); renderChat(); renderAdmin(); }
+
+    window.selectRoom = id => { activeRoomId = id; renderChat(); };
+    window.deleteMsg = (roomId, msgId) => {
+      state.messages[roomId] = (state.messages[roomId] || []).filter(m => m.id !== msgId);
+      persist();
+    };
+    window.deleteRoom = roomId => {
+      state.rooms = state.rooms.filter(r => r.id !== roomId);
+      delete state.messages[roomId];
+      if (activeRoomId === roomId) activeRoomId = state.rooms[0]?.id || null;
+      persist();
+    };
+
+    document.getElementById("addLeadBtn").addEventListener("click", () => {
+      const title = document.getElementById("leadTitle").value.trim();
+      const tag = document.getElementById("leadTag").value.trim() || "القيادة";
+      const point = document.getElementById("leadPoint").value.trim();
+      if (!title || !point) return;
+      state.leadership = state.leadership || [...DEFAULT_LEADERSHIP];
+      state.leadership.unshift({ title, tag, points: [point] });
+      document.getElementById("leadTitle").value = "";
+      document.getElementById("leadTag").value = "";
+      document.getElementById("leadPoint").value = "";
+      persist();
+    });
+
+    document.getElementById("createRoomBtn").addEventListener("click", () => {
+      const name = document.getElementById("newRoomName").value.trim();
+      const owner = document.getElementById("newRoomOwner").value.trim() || "مواطن";
+      if (!name) return;
+      const id = "room_" + Date.now();
+      state.rooms.push({ id, name, owner });
+      state.messages[id] = [];
+      activeRoomId = id;
+      document.getElementById("newRoomName").value = "";
+      document.getElementById("newRoomOwner").value = "";
+      persist();
+    });
+
+    document.getElementById("msgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!activeRoomId) return;
+      const sender = document.getElementById("senderName").value.trim() || "مواطن";
+      const text = document.getElementById("msgInput").value.trim();
+      if (!text) return;
+      state.messages[activeRoomId] = state.messages[activeRoomId] || [];
+      state.messages[activeRoomId].push({ id: "msg_" + Date.now(), sender, text, time: new Date().toLocaleTimeString("ar-EG") });
+      document.getElementById("msgInput").value = "";
+      persist();
+    });
+
+    document.getElementById("tabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === b.dataset.tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + b.dataset.tab));
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderInfo);
+    document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
+    document.getElementById("verifyAdminBtn").addEventListener("click", async () => {
+      const entered = document.getElementById("adminPassInput").value.trim();
+      const hash = await sha256(entered);
+      if (hash === ADMIN_PASS_HASH) {
+        isAdmin = true;
+        document.getElementById("adminModal").classList.remove("open");
+        document.getElementById("adminPassInput").value = "";
+        renderAll();
+      } else {
+        alert("الرمز غير صحيح.");
+      }
+    });
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => { isAdmin = false; renderAll(); });
+    document.getElementById("saveFirebaseBtn").addEventListener("click", async () => {
+      fbUrl = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+      localStorage.setItem(FB_KEY, fbUrl);
+      await persist();
+      alert("تم حفظ رابط الأونلاين.");
+    });
+
+    renderAll();
+    syncCloud();
+    setInterval(syncCloud, 4000);
+  </script>
+</body>
+</html>
